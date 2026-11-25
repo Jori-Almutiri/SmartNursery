@@ -1,0 +1,32 @@
+﻿    match /admin_messages/{messageId} {
+      allow read: if admin()
+        || (parent() && resource.data.parentId == myParentId());
+
+      allow create: if admin()
+        || (
+          parent()
+          && request.resource.data.parentId == myParentId()
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.senderRole == 'parent'
+          && request.resource.data.message is string
+          && request.resource.data.message.size() > 0
+          && request.resource.data.message.size() <= 2000
+          && request.resource.data.keys().hasOnly([
+            'parentId', 'senderUid', 'senderRole',
+            'message', 'createdAt', 'readByAdmin'
+          ])
+          && request.resource.data.readByAdmin == false
+        );
+
+      allow update: if admin()
+        || (
+          parent()
+          && resource.data.parentId == myParentId()
+          && resource.data.senderRole == 'admin'
+          && request.resource.data.diff(resource.data)
+            .affectedKeys().hasOnly(['readByParent', 'readByParentAt'])
+          && request.resource.data.readByParent == true
+        );
+
+      allow delete: if false;
+    }

@@ -1,0 +1,26 @@
+
+# This file configures the analyzer, which statically analyzes Dart code
+# to check for errors, warnings, and lints.
+
+# Activate recommended lints for Flutter apps.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+    - lib_archive/**
+
+linter:
+  # Customize lint rules for this project.
+  rules:
+    # avoid_print: false
+    # prefer_single_quotes: true
+
+# More information:
+# https://dart.dev/guides/language/analysis-options

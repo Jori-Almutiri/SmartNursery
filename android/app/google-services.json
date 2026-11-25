@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "418466094729",
+    "project_id": "smart-nursery-c0758",
+    "storage_bucket": "smart-nursery-c0758.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:418466094729:android:eb144ba6d3abb5a8a93058",
+        "android_client_info": {
+          "package_name": "com.example.project_smart_nursery"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDIeFCRozE7yh8SusbwoojGj2hlpNixJZ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

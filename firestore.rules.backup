@@ -1,0 +1,316 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==============================
+    // وظائف الصلاحيات العامة
+    // ==============================
+
+    function loggedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function userExists() {
+      return loggedIn()
+        && exists(userPath(request.auth.uid));
+    }
+
+    function me() {
+      return get(userPath(request.auth.uid)).data;
+    }
+
+    function admin() {
+      return userExists()
+        && me().role == 'admin'
+        && me().status == 'active';
+    }
+
+    function parent() {
+      return userExists()
+        && me().role == 'parent'
+        && me().status == 'active';
+    }
+
+    function myParentId() {
+      return me().parentId;
+    }
+
+    function mine(parentId) {
+      return parent()
+        && myParentId() == parentId;
+    }
+
+    function validFacePath(uid, path) {
+      return path is string
+        && path.matches(
+          'face_enrollment_requests/' + uid + '/[0-9]+[.]jpg'
+        );
+    }
+
+    // ==============================
+    // المستخدمون
+    // ==============================
+
+    match /users/{uid} {
+
+      allow get: if admin()
+        || (loggedIn() && request.auth.uid == uid);
+
+      allow list: if admin();
+
+      allow create: if loggedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'name',
+          'email',
+          'phone',
+          'role',
+          'status',
+          'parentId',
+          'createdAt',
+          'pendingChild'
+        ])
+        && request.resource.data.role == 'parent'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.parentId == null
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.pendingChild is map;
+
+      allow update, delete: if admin();
+    }
+
+    // ==============================
+    // أولياء الأمور
+    // ==============================
+
+    match /parents/{id} {
+
+      allow get, list: if admin()
+        || mine(id);
+
+      allow create, update, delete: if admin();
+    }
+
+    // ==============================
+    // الأطفال
+    // ==============================
+
+    match /children/{id} {
+
+      allow get, list: if admin()
+        || (
+          parent()
+          && resource.data.parentId == myParentId()
+        );
+
+      allow create, update, delete: if admin();
+    }
+
+    // ==============================
+    // الأشخاص المفوضون بالاستلام
+    // ==============================
+
+    match /authorized_guardians/{id} {
+
+      allow get, list: if admin()
+        || (
+          parent()
+          && resource.data.parentId == myParentId()
+        );
+
+      allow create: if parent()
+        && request.resource.data.keys().hasOnly([
+          'parentId',
+          'childId',
+          'fullName',
+          'phone',
+          'relationship',
+          'status',
+          'requestedBy',
+          'createdAt'
+        ])
+        && request.resource.data.parentId == myParentId()
+        && request.resource.data.requestedBy == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && exists(
+          /databases/$(database)/documents/children/$(request.resource.data.childId)
+        )
+        && get(
+          /databases/$(database)/documents/children/$(request.resource.data.childId)
+        ).data.parentId == myParentId();
+
+      allow update, delete: if admin();
+    }
+
+    // ==============================
+    // الحضور والانصراف
+    // ==============================
+
+    match /attendance_records/{id} {
+
+      allow get, list: if admin()
+        || (
+          parent()
+          && resource.data.parentId == myParentId()
+        );
+
+      allow create, update, delete: if admin();
+    }
+
+    // ==============================
+    // طلبات استلام وتسليم الأطفال
+    // ==============================
+
+    match /handover_logs/{id} {
+
+      // الإدارة ترى جميع الطلبات.
+      // ولي الأمر يرى الطلبات المرتبطة بحسابه فقط.
+
+      allow get, list: if admin()
+        || (
+          parent()
+          && resource.data.parentId == myParentId()
+        );
+
+      // إنشاء طلب يدوي من الإدارة.
+      // طلبات أولياء الأمور بعد التحقق من الوجه
+      // ينشئها سيرفر FastAPI.
+
+      allow create: if admin()
+        && request.resource.data.requestedBy
+          == request.auth.uid
+        && request.resource.data.requestSource == 'staff'
+        && request.resource.data.status == 'pending_review'
+        && request.resource.data.faceVerificationStatus
+          == 'not_approved'
+        && request.resource.data.childId is string
+        && request.resource.data.parentId is string
+        && exists(
+          /databases/$(database)/documents/children/$(request.resource.data.childId)
+        )
+        && get(
+          /databases/$(database)/documents/children/$(request.resource.data.childId)
+        ).data.parentId
+          == request.resource.data.parentId;
+
+      // منع تعديل حالة الطلب مباشرة من Flutter.
+      // الموافقة والرفض عبر FastAPI فقط.
+
+      allow update, delete: if false;
+    }
+
+    // ==============================
+    // إشعارات أولياء الأمور
+    // ==============================
+
+    match /parent_notifications/{id} {
+
+      allow get, list: if admin()
+        || (
+          parent()
+          && resource.data.parentId == myParentId()
+        );
+
+      allow create, update, delete: if admin();
+    }
+
+    // ==============================
+    // طلبات تسجيل الوجه
+    // ==============================
+
+    match /face_enrollment_requests/{uid} {
+
+      allow get: if admin()
+        || (
+          loggedIn()
+          && request.auth.uid == uid
+        );
+
+      allow list: if admin();
+
+      allow create: if parent()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'parentUid',
+          'parentId',
+          'storagePath',
+          'status',
+          'createdAt',
+          'reviewedAt',
+          'reviewedBy'
+        ])
+        && request.resource.data.parentUid == uid
+        && request.resource.data.parentId == myParentId()
+        && validFacePath(
+          uid,
+          request.resource.data.storagePath
+        )
+        && request.resource.data.status == 'pending'
+        && request.resource.data.reviewedAt == null
+        && request.resource.data.reviewedBy == null;
+
+      allow update: if (
+        admin()
+        && resource.data.status == 'pending'
+        && request.resource.data
+          .diff(resource.data)
+          .affectedKeys()
+          .hasOnly([
+            'status',
+            'reviewedBy',
+            'reviewedAt'
+          ])
+        && request.resource.data.status in [
+          'approved',
+          'rejected'
+        ]
+        && request.resource.data.reviewedBy
+          == request.auth.uid
+      ) || (
+        parent()
+        && request.auth.uid == uid
+        && resource.data.status == 'rejected'
+        && request.resource.data
+          .diff(resource.data)
+          .affectedKeys()
+          .hasOnly([
+            'parentUid',
+            'parentId',
+            'storagePath',
+            'status',
+            'createdAt',
+            'reviewedAt',
+            'reviewedBy'
+          ])
+        && request.resource.data.parentUid == uid
+        && request.resource.data.parentId == myParentId()
+        && validFacePath(
+          uid,
+          request.resource.data.storagePath
+        )
+        && request.resource.data.storagePath
+          != resource.data.storagePath
+        && request.resource.data.status == 'pending'
+        && request.resource.data.reviewedBy == null
+        && request.resource.data.reviewedAt == null
+      );
+
+      allow delete: if false;
+    }
+
+    // ==============================
+    // منع الوصول غير المصرح به
+    // ==============================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+  }
+}

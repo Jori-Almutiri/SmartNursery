@@ -1,0 +1,348 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==============================
+    // Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â¸ÃƒËœÃ‚Â§ÃƒËœÃ‚Â¦Ãƒâ„¢Ã‚Â ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚ÂµÃƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â§ÃƒËœÃ‚Â­Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Â¦ÃƒËœÃ‚Â©
+    // ==============================
+
+    function loggedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function userExists() {
+      return loggedIn()
+        && exists(userPath(request.auth.uid));
+    }
+
+    function me() {
+      return get(userPath(request.auth.uid)).data;
+    }
+
+    function admin() {
+      return userExists()
+        && me().role == 'admin'
+        && me().status == 'active';
+    }
+
+    function parent() {
+      return userExists()
+        && me().role == 'parent'
+        && me().status == 'active';
+    }
+
+    function myParentId() {
+      return me().parentId;
+    }
+
+    function mine(parentId) {
+      return parent()
+        && myParentId() == parentId;
+    }
+
+    function validFacePath(uid, path) {
+      return path is string
+        && path.matches(
+          'face_enrollment_requests/' + uid + '/[0-9]+[.]jpg'
+        );
+    }
+
+    // ==============================
+    // ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã¢â‚¬Â¦ÃƒËœÃ‚Â³ÃƒËœÃ‚ÂªÃƒËœÃ‚Â®ÃƒËœÃ‚Â¯Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã‹â€ Ãƒâ„¢Ã¢â‚¬Â 
+    // ==============================
+
+    match /users/{uid} {
+
+      allow get: if admin()
+        || (loggedIn() && request.auth.uid == uid);
+
+      allow list: if admin();
+
+      allow create: if loggedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'name',
+          'email',
+          'phone',
+          'role',
+          'status',
+          'parentId',
+          'createdAt',
+          'pendingChild'
+        ])
+        && request.resource.data.role == 'parent'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.parentId == null
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.pendingChild is map;
+
+      allow update, delete: if admin();
+    }
+
+    // ==============================
+    // ÃƒËœÃ‚Â£Ãƒâ„¢Ã‹â€ Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â§ÃƒËœÃ‚Â¡ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â£Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â±
+    // ==============================
+
+    match /parents/{id} {
+
+      allow get, list: if admin()
+        || mine(id);
+
+      allow create, update, delete: if admin();
+    }
+
+    // ==============================
+    // ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â£ÃƒËœÃ‚Â·Ãƒâ„¢Ã‚ÂÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾
+    // ==============================
+
+    match /children/{id} {
+
+      allow get, list: if admin()
+        || (
+          parent()
+          && resource.data.parentId == myParentId()
+        );
+
+      allow create, update, delete: if admin();
+    }
+
+    // ==============================
+    // ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â£ÃƒËœÃ‚Â´ÃƒËœÃ‚Â®ÃƒËœÃ‚Â§ÃƒËœÃ‚Âµ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã‚ÂÃƒâ„¢Ã‹â€ ÃƒËœÃ‚Â¶Ãƒâ„¢Ã‹â€ Ãƒâ„¢Ã¢â‚¬Â  ÃƒËœÃ‚Â¨ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â§ÃƒËœÃ‚Â³ÃƒËœÃ‚ÂªÃƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Â¦
+    // ==============================
+
+    match /authorized_guardians/{id} {
+
+      allow get, list: if admin()
+        || (
+          parent()
+          && resource.data.parentId == myParentId()
+        );
+
+      allow create: if parent()
+        && request.resource.data.keys().hasOnly([
+          'parentId',
+          'childId',
+          'fullName',
+          'phone',
+          'relationship',
+          'status',
+          'requestedBy',
+          'createdAt'
+        ])
+        && request.resource.data.parentId == myParentId()
+        && request.resource.data.requestedBy == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && exists(
+          /databases/$(database)/documents/children/$(request.resource.data.childId)
+        )
+        && get(
+          /databases/$(database)/documents/children/$(request.resource.data.childId)
+        ).data.parentId == myParentId();
+
+      allow update, delete: if admin();
+    }
+
+    // ==============================
+    // ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â­ÃƒËœÃ‚Â¶Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â± Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Â ÃƒËœÃ‚ÂµÃƒËœÃ‚Â±ÃƒËœÃ‚Â§Ãƒâ„¢Ã‚Â
+    // ==============================
+
+    match /attendance_records/{id} {
+
+      allow get, list: if admin()
+        || (
+          parent()
+          && resource.data.parentId == myParentId()
+        );
+
+      allow create, update, delete: if admin();
+    }
+
+    // ==============================
+    // ÃƒËœÃ‚Â·Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¨ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª ÃƒËœÃ‚Â§ÃƒËœÃ‚Â³ÃƒËœÃ‚ÂªÃƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Â¦ Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚ÂªÃƒËœÃ‚Â³Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã…Â Ãƒâ„¢Ã¢â‚¬Â¦ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â£ÃƒËœÃ‚Â·Ãƒâ„¢Ã‚ÂÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾
+    // ==============================
+
+    match /handover_logs/{id} {
+
+      // ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¥ÃƒËœÃ‚Â¯ÃƒËœÃ‚Â§ÃƒËœÃ‚Â±ÃƒËœÃ‚Â© ÃƒËœÃ‚ÂªÃƒËœÃ‚Â±Ãƒâ„¢Ã¢â‚¬Â° ÃƒËœÃ‚Â¬Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â¹ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â·Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¨ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª.
+      // Ãƒâ„¢Ã‹â€ Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã…Â  ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â£Ãƒâ„¢Ã¢â‚¬Â¦ÃƒËœÃ‚Â± Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â±Ãƒâ„¢Ã¢â‚¬Â° ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â·Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¨ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã¢â‚¬Â¦ÃƒËœÃ‚Â±ÃƒËœÃ‚ÂªÃƒËœÃ‚Â¨ÃƒËœÃ‚Â·ÃƒËœÃ‚Â© ÃƒËœÃ‚Â¨ÃƒËœÃ‚Â­ÃƒËœÃ‚Â³ÃƒËœÃ‚Â§ÃƒËœÃ‚Â¨Ãƒâ„¢Ã¢â‚¬Â¡ Ãƒâ„¢Ã‚ÂÃƒâ„¢Ã¢â‚¬Å¡ÃƒËœÃ‚Â·.
+
+      allow get, list: if admin()
+        || (
+          parent()
+          && resource.data.parentId == myParentId()
+        );
+
+      // ÃƒËœÃ‚Â¥Ãƒâ„¢Ã¢â‚¬Â ÃƒËœÃ‚Â´ÃƒËœÃ‚Â§ÃƒËœÃ‚Â¡ ÃƒËœÃ‚Â·Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¨ Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â¯Ãƒâ„¢Ã‹â€ Ãƒâ„¢Ã…Â  Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã¢â‚¬Â  ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¥ÃƒËœÃ‚Â¯ÃƒËœÃ‚Â§ÃƒËœÃ‚Â±ÃƒËœÃ‚Â©.
+      // ÃƒËœÃ‚Â·Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¨ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª ÃƒËœÃ‚Â£Ãƒâ„¢Ã‹â€ Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â§ÃƒËœÃ‚Â¡ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â£Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â± ÃƒËœÃ‚Â¨ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â¯ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚ÂªÃƒËœÃ‚Â­Ãƒâ„¢Ã¢â‚¬Å¡Ãƒâ„¢Ã¢â‚¬Å¡ Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã¢â‚¬Â  ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â¬Ãƒâ„¢Ã¢â‚¬Â¡
+      // Ãƒâ„¢Ã…Â Ãƒâ„¢Ã¢â‚¬Â ÃƒËœÃ‚Â´ÃƒËœÃ‚Â¦Ãƒâ„¢Ã¢â‚¬Â¡ÃƒËœÃ‚Â§ ÃƒËœÃ‚Â³Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â±Ãƒâ„¢Ã‚ÂÃƒËœÃ‚Â± FastAPI.
+
+      allow create: if admin()
+        && request.resource.data.requestedBy
+          == request.auth.uid
+        && request.resource.data.requestSource == 'staff'
+        && request.resource.data.status == 'pending_review'
+        && request.resource.data.faceVerificationStatus
+          == 'not_approved'
+        && request.resource.data.childId is string
+        && request.resource.data.parentId is string
+        && exists(
+          /databases/$(database)/documents/children/$(request.resource.data.childId)
+        )
+        && get(
+          /databases/$(database)/documents/children/$(request.resource.data.childId)
+        ).data.parentId
+          == request.resource.data.parentId;
+
+      // Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã¢â‚¬Â ÃƒËœÃ‚Â¹ ÃƒËœÃ‚ÂªÃƒËœÃ‚Â¹ÃƒËœÃ‚Â¯Ãƒâ„¢Ã…Â Ãƒâ„¢Ã¢â‚¬Å¾ ÃƒËœÃ‚Â­ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â© ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â·Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¨ Ãƒâ„¢Ã¢â‚¬Â¦ÃƒËœÃ‚Â¨ÃƒËœÃ‚Â§ÃƒËœÃ‚Â´ÃƒËœÃ‚Â±ÃƒËœÃ‚Â© Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã¢â‚¬Â  Flutter.
+      // ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â§Ãƒâ„¢Ã‚ÂÃƒâ„¢Ã¢â‚¬Å¡ÃƒËœÃ‚Â© Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â±Ãƒâ„¢Ã‚ÂÃƒËœÃ‚Â¶ ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â¨ÃƒËœÃ‚Â± FastAPI Ãƒâ„¢Ã‚ÂÃƒâ„¢Ã¢â‚¬Å¡ÃƒËœÃ‚Â·.
+
+      allow update, delete: if false;
+    }
+
+    // ==============================
+    // ÃƒËœÃ‚Â¥ÃƒËœÃ‚Â´ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â§ÃƒËœÃ‚Â±ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª ÃƒËœÃ‚Â£Ãƒâ„¢Ã‹â€ Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â§ÃƒËœÃ‚Â¡ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â£Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â±
+    // ==============================
+
+    match /parent_notifications/{id} {
+
+      allow get, list: if admin()
+        || (
+          parent()
+          && resource.data.parentId == myParentId()
+        );
+
+      allow create, update, delete: if admin();
+    }
+
+    // ==============================
+    // ÃƒËœÃ‚Â·Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¨ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª ÃƒËœÃ‚ÂªÃƒËœÃ‚Â³ÃƒËœÃ‚Â¬Ãƒâ„¢Ã…Â Ãƒâ„¢Ã¢â‚¬Å¾ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â¬Ãƒâ„¢Ã¢â‚¬Â¡
+    // ==============================
+
+    match /face_enrollment_requests/{uid} {
+
+      allow get: if admin()
+        || (
+          loggedIn()
+          && request.auth.uid == uid
+        );
+
+      allow list: if admin();
+
+      allow create: if parent()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'parentUid',
+          'parentId',
+          'storagePath',
+          'status',
+          'createdAt',
+          'reviewedAt',
+          'reviewedBy'
+        ])
+        && request.resource.data.parentUid == uid
+        && request.resource.data.parentId == myParentId()
+        && validFacePath(
+          uid,
+          request.resource.data.storagePath
+        )
+        && request.resource.data.status == 'pending'
+        && request.resource.data.reviewedAt == null
+        && request.resource.data.reviewedBy == null;
+
+      allow update: if (
+        admin()
+        && resource.data.status == 'pending'
+        && request.resource.data
+          .diff(resource.data)
+          .affectedKeys()
+          .hasOnly([
+            'status',
+            'reviewedBy',
+            'reviewedAt'
+          ])
+        && request.resource.data.status in [
+          'approved',
+          'rejected'
+        ]
+        && request.resource.data.reviewedBy
+          == request.auth.uid
+      ) || (
+        parent()
+        && request.auth.uid == uid
+        && resource.data.status == 'rejected'
+        && request.resource.data
+          .diff(resource.data)
+          .affectedKeys()
+          .hasOnly([
+            'parentUid',
+            'parentId',
+            'storagePath',
+            'status',
+            'createdAt',
+            'reviewedAt',
+            'reviewedBy'
+          ])
+        && request.resource.data.parentUid == uid
+        && request.resource.data.parentId == myParentId()
+        && validFacePath(
+          uid,
+          request.resource.data.storagePath
+        )
+        && request.resource.data.storagePath
+          != resource.data.storagePath
+        && request.resource.data.status == 'pending'
+        && request.resource.data.reviewedBy == null
+        && request.resource.data.reviewedAt == null
+      );
+
+      allow delete: if false;
+    }
+
+    // ==============================
+    // Ãƒâ„¢Ã¢â‚¬Â¦Ãƒâ„¢Ã¢â‚¬Â ÃƒËœÃ‚Â¹ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚ÂµÃƒâ„¢Ã‹â€ Ãƒâ„¢Ã¢â‚¬Å¾ ÃƒËœÃ‚ÂºÃƒâ„¢Ã…Â ÃƒËœÃ‚Â± ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã¢â‚¬Â¦ÃƒËœÃ‚ÂµÃƒËœÃ‚Â±ÃƒËœÃ‚Â­ ÃƒËœÃ‚Â¨Ãƒâ„¢Ã¢â‚¬Â¡
+    // ==============================
+
+        match /admin_messages/{messageId} {
+      allow read: if admin()
+        || (parent() && resource.data.parentId == myParentId());
+
+      allow create: if (admin() && request.resource.data.senderUid == request.auth.uid && request.resource.data.senderRole == 'admin' && request.resource.data.parentId is string && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 2000)
+        || (
+          parent()
+          && request.resource.data.parentId == myParentId()
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.senderRole == 'parent'
+          && request.resource.data.message is string
+          && request.resource.data.message.size() > 0
+          && request.resource.data.message.size() <= 2000
+          && request.resource.data.keys().hasOnly([
+            'parentId', 'senderUid', 'senderRole',
+            'message', 'createdAt', 'readByAdmin'
+          ])
+          && request.resource.data.readByAdmin == false
+        );
+
+      allow update: if (admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readByAdmin','readByAdminAt']) && request.resource.data.readByAdmin == true)
+        || (
+          parent()
+          && resource.data.parentId == myParentId()
+          && resource.data.senderRole == 'admin'
+          && request.resource.data.diff(resource.data)
+            .affectedKeys().hasOnly(['readByParent', 'readByParentAt'])
+          && request.resource.data.readByParent == true
+        );
+
+      allow delete: if false;
+    }
+match /{document=**} {
+      allow read, write: if false;
+    }
+
+  }
+}

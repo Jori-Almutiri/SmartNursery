@@ -1,0 +1,6 @@
+name,email,password,role
+Admin,admin@smartnursery.com,Admin123!,admin
+Employee1,employee1@smartnursery.com,Employee123!,employee
+Employee2,employee2@smartnursery.com,Employee123!,employee
+Employee3,employee3@smartnursery.com,Employee123!,employee
+Employee4,employee4@smartnursery.com,Employee123!,employee

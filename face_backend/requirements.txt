@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+numpy
+opencv-python-headless
+insightface
+onnxruntime
+firebase-admin
+pandas
+python-dotenv
+google-genai

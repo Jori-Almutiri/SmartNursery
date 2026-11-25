@@ -1,0 +1,299 @@
+﻿
+  lib\admin_dashboard_screen.dart:525:      }
+  lib\admin_dashboard_screen.dart:526:
+> lib\admin_dashboard_screen.dart:527:      final requestRef = db.collection('handover_logs').doc(request.id);
+  lib\admin_dashboard_screen.dart:528:
+  lib\admin_dashboard_screen.dart:529:      await db.runTransaction((tx) async {
+  lib\admin_dashboard_screen.dart:530:        final snapshot = await tx.get(requestRef);
+  lib\admin_dashboard_screen.dart:531:        final data = snapshot.data();
+  lib\admin_dashboard_screen.dart:532:
+  lib\admin_dashboard_screen.dart:589:      }
+  lib\admin_dashboard_screen.dart:590:
+> lib\admin_dashboard_screen.dart:591:      final ref = db.collection('handover_logs').doc(request.id);
+  lib\admin_dashboard_screen.dart:592:
+  lib\admin_dashboard_screen.dart:593:      await db.runTransaction((tx) async {
+  lib\admin_dashboard_screen.dart:594:        final snapshot = await tx.get(ref);
+  lib\admin_dashboard_screen.dart:595:        final data = snapshot.data();
+  lib\admin_dashboard_screen.dart:596:
+  lib\admin_dashboard_screen.dart:673:      }
+  lib\admin_dashboard_screen.dart:674:
+> lib\admin_dashboard_screen.dart:675:      final ref = db.collection('handover_logs').doc(request.id);
+  lib\admin_dashboard_screen.dart:676:
+  lib\admin_dashboard_screen.dart:677:      await db.runTransaction((tx) async {
+  lib\admin_dashboard_screen.dart:678:        final snapshot = await tx.get(ref);
+  lib\admin_dashboard_screen.dart:679:        final data = snapshot.data();
+  lib\admin_dashboard_screen.dart:680:
+  lib\admin_dashboard_screen.dart:1078:            return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+  lib\admin_dashboard_screen.dart:1079:              stream: db
+> lib\admin_dashboard_screen.dart:1080:                  .collection('handover_logs')
+  lib\admin_dashboard_screen.dart:1081:                  .where('requestSource', isEqualTo: 'parent')
+  lib\admin_dashboard_screen.dart:1082:                  .snapshots(),
+  lib\admin_dashboard_screen.dart:1083:              builder: (context, snapshot) {
+  lib\admin_dashboard_screen.dart:1084:                if (snapshot.hasError) {
+  lib\admin_dashboard_screen.dart:1085:                  return const Center(child: Text('تعذر تحميل طلبات الاستلام'));
+  lib\admin_notification_bell.dart:93:        QuerySnapshot<Map<String, dynamic>>>(
+  lib\admin_notification_bell.dart:94:      stream: FirebaseFirestore.instance
+> lib\admin_notification_bell.dart:95:          .collection('handover_logs')
+  lib\admin_notification_bell.dart:96:          .where(
+  lib\admin_notification_bell.dart:97:            'requestSource',
+  lib\admin_notification_bell.dart:98:            isEqualTo: 'parent',
+  lib\admin_notification_bell.dart:99:          )
+  lib\admin_notification_bell.dart:100:          .where(
+  lib\firestore_face_repository.dart:44:    // Store multiple samples separately so new angles can be appended later.
+  lib\firestore_face_repository.dart:45:    for (final embedding in embeddings) {
+> lib\firestore_face_repository.dart:46:      final embeddingRef = parentRef.collection('faceEmbeddings').doc();
+  lib\firestore_face_repository.dart:47:      batch.set(embeddingRef, {
+  lib\firestore_face_repository.dart:48:        'parentId': parentId,
+  lib\firestore_face_repository.dart:49:        'vector': embedding,
+  lib\firestore_face_repository.dart:50:        'dimension': embedding.length,
+  lib\firestore_face_repository.dart:51:        'createdAt': FieldValue.serverTimestamp(),
+  lib\firestore_face_repository.dart:60:        .collection('parents')
+  lib\firestore_face_repository.dart:61:        .doc(parentId)
+> lib\firestore_face_repository.dart:62:        .collection('faceEmbeddings')
+  lib\firestore_face_repository.dart:63:        .get();
+  lib\firestore_face_repository.dart:64:
+  lib\firestore_face_repository.dart:65:    return snapshot.docs
+  lib\firestore_face_repository.dart:66:        .map((doc) => doc.data()['vector'])
+  lib\firestore_face_repository.dart:67:        .whereType<List<dynamic>>()
+  lib\handover_details_screen.dart:176:        body: StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+  lib\handover_details_screen.dart:177:          stream: FirebaseFirestore.instance
+> lib\handover_details_screen.dart:178:              .collection('handover_logs')
+  lib\handover_details_screen.dart:179:              .doc(widget.requestId)
+  lib\handover_details_screen.dart:180:              .snapshots(),
+  lib\handover_details_screen.dart:181:          builder: (context, snapshot) {
+  lib\handover_details_screen.dart:182:            if (snapshot.hasError) {
+  lib\handover_details_screen.dart:183:              return const Center(
+  lib\handover_service.dart:21:      watchHandoverRequests() {
+  lib\handover_service.dart:22:    return _db
+> lib\handover_service.dart:23:        .collection('handover_logs')
+  lib\handover_service.dart:24:        .orderBy('createdAt', descending: true)
+  lib\handover_service.dart:25:        .snapshots();
+  lib\handover_service.dart:26:  }
+  lib\handover_service.dart:27:
+  lib\handover_service.dart:28:  Stream<QuerySnapshot<Map<String, dynamic>>> watchChildren() {
+  lib\handover_service.dart:76:    }
+  lib\handover_service.dart:77:
+> lib\handover_service.dart:78:    final ref = _db.collection('handover_logs').doc();
+  lib\handover_service.dart:79:
+  lib\handover_service.dart:80:    await ref.set({
+  lib\handover_service.dart:81:      'childId': childId,
+  lib\handover_service.dart:82:      'childName':
+  lib\handover_service.dart:83:          child['fullName'] ?? child['name'] ?? childId,
+  lib\handover_service.dart:182:    // قراءة المستند من السيرفر مباشرة، وليس من الذاكرة.
+  lib\handover_service.dart:183:    final requestRef = _db
+> lib\handover_service.dart:184:        .collection('handover_logs')
+  lib\handover_service.dart:185:        .doc(requestId);
+  lib\handover_service.dart:186:
+  lib\handover_service.dart:187:    final snapshot = await requestRef.get(
+  lib\handover_service.dart:188:      const GetOptions(source: Source.server),
+  lib\handover_service.dart:189:    );
+  lib\parent_dashboard_screen.dart:475:      }
+  lib\parent_dashboard_screen.dart:476:
+> lib\parent_dashboard_screen.dart:477:      final ref = db.collection('handover_logs').doc(request.id);
+  lib\parent_dashboard_screen.dart:478:
+  lib\parent_dashboard_screen.dart:479:      await db.runTransaction((transaction) async {
+  lib\parent_dashboard_screen.dart:480:        final current = await transaction.get(ref);
+  lib\parent_dashboard_screen.dart:481:        final data = current.data();
+  lib\parent_dashboard_screen.dart:482:
+  lib\parent_dashboard_screen.dart:521:
+  lib\parent_dashboard_screen.dart:522:    final snapshot = await db
+> lib\parent_dashboard_screen.dart:523:        .collection('handover_logs')
+  lib\parent_dashboard_screen.dart:524:        .where('parentId', isEqualTo: parent.parentId)
+  lib\parent_dashboard_screen.dart:525:        .get();
+  lib\parent_dashboard_screen.dart:526:
+  lib\parent_dashboard_screen.dart:527:    return snapshot.docs
+  lib\parent_dashboard_screen.dart:528:        .where(
+  lib\parent_dashboard_screen.dart:721:      }
+  lib\parent_dashboard_screen.dart:722:
+> lib\parent_dashboard_screen.dart:723:      final ref = db.collection('handover_logs').doc(requestId);
+  lib\parent_dashboard_screen.dart:724:
+  lib\parent_dashboard_screen.dart:725:      await db.runTransaction((transaction) async {
+  lib\parent_dashboard_screen.dart:726:        final current = await transaction.get(ref);
+  lib\parent_dashboard_screen.dart:727:        final data = current.data();
+  lib\parent_dashboard_screen.dart:728:
+  lib\parent_dashboard_screen.dart:1188:    return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+  lib\parent_dashboard_screen.dart:1189:      stream: db
+> lib\parent_dashboard_screen.dart:1190:          .collection('handover_logs')
+  lib\parent_dashboard_screen.dart:1191:          .where('parentId', isEqualTo: parent.parentId)
+  lib\parent_dashboard_screen.dart:1192:          .snapshots(),
+  lib\parent_dashboard_screen.dart:1193:      builder: (context, snapshot) {
+  lib\parent_dashboard_screen.dart:1194:        final loading = !snapshot.hasData && !snapshot.hasError;
+  lib\parent_dashboard_screen.dart:1195:
+  lib\parent_dashboard_screen.dart:1363:
+  lib\parent_dashboard_screen.dart:1364:    final snapshot = await db
+> lib\parent_dashboard_screen.dart:1365:        .collection('handover_logs')
+  lib\parent_dashboard_screen.dart:1366:        .where('parentId', isEqualTo: parent.parentId)
+  lib\parent_dashboard_screen.dart:1367:        .get();
+  lib\parent_dashboard_screen.dart:1368:
+  lib\parent_dashboard_screen.dart:1369:    final records = snapshot.docs
+  lib\parent_dashboard_screen.dart:1370:        .where((doc) => childIds.contains(doc.data()['childId']))
+  lib\safety_timeline_screen.dart:11:      appBar: AppBar(title: const Text('رحلة الاستلام الآمنة ✨')),
+  lib\safety_timeline_screen.dart:12:      body: StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+> lib\safety_timeline_screen.dart:13:        stream: FirebaseFirestore.instance.collection('handover_logs').doc(requestId).snapshots(),
+  lib\safety_timeline_screen.dart:14:        builder: (context, snap) {
+  lib\safety_timeline_screen.dart:15:          if (snap.hasError) return const Center(child: Text('تعذر قراءة سجل الاستلام'));
+  lib\safety_timeline_screen.dart:16:          if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+  lib\safety_timeline_screen.dart:17:          if (!snap.data!.exists) return const Center(child: Text('الطلب غير موجود'));
+  lib\safety_timeline_screen.dart:18:          final data = snap.data!.data() ?? {};
+  lib\smart_control_center.dart:31:        body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+  lib\smart_control_center.dart:32:          stream: FirebaseFirestore.instance
+> lib\smart_control_center.dart:33:              .collection('handover_logs')
+  lib\smart_control_center.dart:34:              .where('requestSource', isEqualTo: 'parent')
+  lib\smart_control_center.dart:35:              .snapshots(),
+  lib\smart_control_center.dart:36:          builder: (context, snapshot) {
+  lib\smart_control_center.dart:37:            if (snapshot.hasError) {
+  lib\smart_control_center.dart:38:              return _messageState(
+  lib\smart_pickup_guard.dart:42:        body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+  lib\smart_pickup_guard.dart:43:          stream: FirebaseFirestore.instance
+> lib\smart_pickup_guard.dart:44:              .collection('verification_logs')
+  lib\smart_pickup_guard.dart:45:              .where('verificationType', isEqualTo: 'parent_pickup')
+  lib\smart_pickup_guard.dart:46:              .snapshots(),
+  lib\smart_pickup_guard.dart:47:          builder: (context, snapshot) {
+  lib\smart_pickup_guard.dart:48:            if (snapshot.hasError) {
+  lib\smart_pickup_guard.dart:49:              return _stateMessage(
+  lib\verification_log_service.dart:17:    final user = _auth.currentUser;
+  lib\verification_log_service.dart:18:
+> lib\verification_log_service.dart:19:    await _firestore.collection('verification_logs').add({
+  lib\verification_log_service.dart:20:      'childId': childId,
+  lib\verification_log_service.dart:21:      'parentId': parentId,
+  lib\verification_log_service.dart:22:      'faceMatched': faceMatched,
+  lib\verification_log_service.dart:23:      'authorized': authorized,
+  lib\verification_log_service.dart:24:      'success': success,
+  lib\verification_log_service.dart:37:    final user = _auth.currentUser;
+  lib\verification_log_service.dart:38:
+> lib\verification_log_service.dart:39:    await _firestore.collection('handover_logs').add({
+  lib\verification_log_service.dart:40:      'childId': childId,
+  lib\verification_log_service.dart:41:      'parentId': parentId,
+  lib\verification_log_service.dart:42:      'similarityScore': similarityScore,
+  lib\verification_log_service.dart:43:      'status': 'success',
+  lib\verification_log_service.dart:44:      'verifiedBy': user?.uid,
+  lib\verification_log_service.dart:57:    final user = _auth.currentUser;
+  lib\verification_log_service.dart:58:
+> lib\verification_log_service.dart:59:    await _firestore.collection('audit_logs').add({
+  lib\verification_log_service.dart:60:      'action': action,
+  lib\verification_log_service.dart:61:      'childId': childId,
+  lib\verification_log_service.dart:62:      'parentId': parentId,
+  lib\verification_log_service.dart:63:      'details': details,
+  lib\verification_log_service.dart:64:      'severity': severity,
+  lib\lib\admin_dashboard_screen.dart:442:
+  lib\lib\admin_dashboard_screen.dart:443:      final requestRef = db
+> lib\lib\admin_dashboard_screen.dart:444:          .collection('handover_logs')
+  lib\lib\admin_dashboard_screen.dart:445:          .doc(request.id);
+  lib\lib\admin_dashboard_screen.dart:446:
+  lib\lib\admin_dashboard_screen.dart:447:      await db.runTransaction((tx) async {
+  lib\lib\admin_dashboard_screen.dart:448:        final snapshot = await tx.get(requestRef);
+  lib\lib\admin_dashboard_screen.dart:449:        final data = snapshot.data();
+  lib\lib\admin_dashboard_screen.dart:849:                QuerySnapshot<Map<String, dynamic>>>(
+  lib\lib\admin_dashboard_screen.dart:850:              stream: db
+> lib\lib\admin_dashboard_screen.dart:851:                  .collection('handover_logs')
+  lib\lib\admin_dashboard_screen.dart:852:                  .where(
+  lib\lib\admin_dashboard_screen.dart:853:                    'requestSource',
+  lib\lib\admin_dashboard_screen.dart:854:                    isEqualTo: 'parent',
+  lib\lib\admin_dashboard_screen.dart:855:                  )
+  lib\lib\admin_dashboard_screen.dart:856:                  .snapshots(),
+  lib\lib\admin_notification_bell.dart:93:        QuerySnapshot<Map<String, dynamic>>>(
+  lib\lib\admin_notification_bell.dart:94:      stream: FirebaseFirestore.instance
+> lib\lib\admin_notification_bell.dart:95:          .collection('handover_logs')
+  lib\lib\admin_notification_bell.dart:96:          .where(
+  lib\lib\admin_notification_bell.dart:97:            'requestSource',
+  lib\lib\admin_notification_bell.dart:98:            isEqualTo: 'parent',
+  lib\lib\admin_notification_bell.dart:99:          )
+  lib\lib\admin_notification_bell.dart:100:          .where(
+  lib\lib\firestore_face_repository.dart:44:    // Store multiple samples separately so new angles can be appended later.
+  lib\lib\firestore_face_repository.dart:45:    for (final embedding in embeddings) {
+> lib\lib\firestore_face_repository.dart:46:      final embeddingRef = parentRef.collection('faceEmbeddings').doc();
+  lib\lib\firestore_face_repository.dart:47:      batch.set(embeddingRef, {
+  lib\lib\firestore_face_repository.dart:48:        'parentId': parentId,
+  lib\lib\firestore_face_repository.dart:49:        'vector': embedding,
+  lib\lib\firestore_face_repository.dart:50:        'dimension': embedding.length,
+  lib\lib\firestore_face_repository.dart:51:        'createdAt': FieldValue.serverTimestamp(),
+  lib\lib\firestore_face_repository.dart:60:        .collection('parents')
+  lib\lib\firestore_face_repository.dart:61:        .doc(parentId)
+> lib\lib\firestore_face_repository.dart:62:        .collection('faceEmbeddings')
+  lib\lib\firestore_face_repository.dart:63:        .get();
+  lib\lib\firestore_face_repository.dart:64:
+  lib\lib\firestore_face_repository.dart:65:    return snapshot.docs
+  lib\lib\firestore_face_repository.dart:66:        .map((doc) => doc.data()['vector'])
+  lib\lib\firestore_face_repository.dart:67:        .whereType<List<dynamic>>()
+  lib\lib\handover_details_screen.dart:168:        body: StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+  lib\lib\handover_details_screen.dart:169:          stream: FirebaseFirestore.instance
+> lib\lib\handover_details_screen.dart:170:              .collection('handover_logs')
+  lib\lib\handover_details_screen.dart:171:              .doc(widget.requestId)
+  lib\lib\handover_details_screen.dart:172:              .snapshots(),
+  lib\lib\handover_details_screen.dart:173:          builder: (context, snapshot) {
+  lib\lib\handover_details_screen.dart:174:            if (snapshot.hasError) {
+  lib\lib\handover_details_screen.dart:175:              return const Center(
+  lib\lib\handover_service.dart:21:      watchHandoverRequests() {
+  lib\lib\handover_service.dart:22:    return _db
+> lib\lib\handover_service.dart:23:        .collection('handover_logs')
+  lib\lib\handover_service.dart:24:        .orderBy('createdAt', descending: true)
+  lib\lib\handover_service.dart:25:        .snapshots();
+  lib\lib\handover_service.dart:26:  }
+  lib\lib\handover_service.dart:27:
+  lib\lib\handover_service.dart:28:  Stream<QuerySnapshot<Map<String, dynamic>>> watchChildren() {
+  lib\lib\handover_service.dart:76:    }
+  lib\lib\handover_service.dart:77:
+> lib\lib\handover_service.dart:78:    final ref = _db.collection('handover_logs').doc();
+  lib\lib\handover_service.dart:79:
+  lib\lib\handover_service.dart:80:    await ref.set({
+  lib\lib\handover_service.dart:81:      'childId': childId,
+  lib\lib\handover_service.dart:82:      'childName':
+  lib\lib\handover_service.dart:83:          child['fullName'] ?? child['name'] ?? childId,
+  lib\lib\handover_service.dart:182:    // قراءة المستند من السيرفر مباشرة، وليس من الذاكرة.
+  lib\lib\handover_service.dart:183:    final requestRef = _db
+> lib\lib\handover_service.dart:184:        .collection('handover_logs')
+  lib\lib\handover_service.dart:185:        .doc(requestId);
+  lib\lib\handover_service.dart:186:
+  lib\lib\handover_service.dart:187:    final snapshot = await requestRef.get(
+  lib\lib\handover_service.dart:188:      const GetOptions(source: Source.server),
+  lib\lib\handover_service.dart:189:    );
+  lib\lib\parent_dashboard_screen.dart:331:
+  lib\lib\parent_dashboard_screen.dart:332:    final snapshot = await db
+> lib\lib\parent_dashboard_screen.dart:333:        .collection('handover_logs')
+  lib\lib\parent_dashboard_screen.dart:334:        .where('parentId', isEqualTo: parent.parentId)
+  lib\lib\parent_dashboard_screen.dart:335:        .get();
+  lib\lib\parent_dashboard_screen.dart:336:
+  lib\lib\parent_dashboard_screen.dart:337:    final records = snapshot.docs
+  lib\lib\parent_dashboard_screen.dart:338:        .where(
+  lib\lib\parent_dashboard_screen.dart:415:
+  lib\lib\parent_dashboard_screen.dart:416:    final snapshot = await db
+> lib\lib\parent_dashboard_screen.dart:417:        .collection('handover_logs')
+  lib\lib\parent_dashboard_screen.dart:418:        .where('parentId', isEqualTo: parent.parentId)
+  lib\lib\parent_dashboard_screen.dart:419:        .get();
+  lib\lib\parent_dashboard_screen.dart:420:
+  lib\lib\parent_dashboard_screen.dart:421:    return snapshot.docs
+  lib\lib\parent_dashboard_screen.dart:422:        .where(
+  lib\lib\parent_dashboard_screen.dart:896:        QuerySnapshot<Map<String, dynamic>>>(
+  lib\lib\parent_dashboard_screen.dart:897:      stream: db
+> lib\lib\parent_dashboard_screen.dart:898:          .collection('handover_logs')
+  lib\lib\parent_dashboard_screen.dart:899:          .where(
+  lib\lib\parent_dashboard_screen.dart:900:            'parentId',
+  lib\lib\parent_dashboard_screen.dart:901:            isEqualTo: parent.parentId,
+  lib\lib\parent_dashboard_screen.dart:902:          )
+  lib\lib\parent_dashboard_screen.dart:903:          .snapshots(),
+  lib\lib\verification_log_service.dart:17:    final user = _auth.currentUser;
+  lib\lib\verification_log_service.dart:18:
+> lib\lib\verification_log_service.dart:19:    await _firestore.collection('verification_logs').add({
+  lib\lib\verification_log_service.dart:20:      'childId': childId,
+  lib\lib\verification_log_service.dart:21:      'parentId': parentId,
+  lib\lib\verification_log_service.dart:22:      'faceMatched': faceMatched,
+  lib\lib\verification_log_service.dart:23:      'authorized': authorized,
+  lib\lib\verification_log_service.dart:24:      'success': success,
+  lib\lib\verification_log_service.dart:37:    final user = _auth.currentUser;
+  lib\lib\verification_log_service.dart:38:
+> lib\lib\verification_log_service.dart:39:    await _firestore.collection('handover_logs').add({
+  lib\lib\verification_log_service.dart:40:      'childId': childId,
+  lib\lib\verification_log_service.dart:41:      'parentId': parentId,
+  lib\lib\verification_log_service.dart:42:      'similarityScore': similarityScore,
+  lib\lib\verification_log_service.dart:43:      'status': 'success',
+  lib\lib\verification_log_service.dart:44:      'verifiedBy': user?.uid,
+  lib\lib\verification_log_service.dart:57:    final user = _auth.currentUser;
+  lib\lib\verification_log_service.dart:58:
+> lib\lib\verification_log_service.dart:59:    await _firestore.collection('audit_logs').add({
+  lib\lib\verification_log_service.dart:60:      'action': action,
+  lib\lib\verification_log_service.dart:61:      'childId': childId,
+  lib\lib\verification_log_service.dart:62:      'parentId': parentId,
+  lib\lib\verification_log_service.dart:63:      'details': details,
+  lib\lib\verification_log_service.dart:64:      'severity': severity,
+
+

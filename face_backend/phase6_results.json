@@ -1,0 +1,31 @@
+{
+  "total_tests": 9,
+  "TP": 5,
+  "TN": 4,
+  "FP": 0,
+  "FN": 0,
+  "accuracy_percent": 100.0,
+  "FAR_percent": 0.0,
+  "FRR_percent": 0.0,
+  "precision_percent": 100.0,
+  "recall_percent": 100.0,
+  "average_response_ms": 6413.0,
+  "conditions": {
+    "normal": {
+      "tests": 6,
+      "accuracy_percent": 100.0
+    },
+    "side_angle": {
+      "tests": 1,
+      "accuracy_percent": 100.0
+    },
+    "low_light": {
+      "tests": 1,
+      "accuracy_percent": 100.0
+    },
+    "far_distance": {
+      "tests": 1,
+      "accuracy_percent": 100.0
+    }
+  }
+}

@@ -1,0 +1,219 @@
+﻿C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\admin_dashboard_screen.dart:20: .get(const GetOptions(source: Source.server));
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\admin_dashboard_screen.dart:448: final snapshot = await tx.get(requestRef);
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\admin_dashboard_screen.dart:848: return StreamBuilder<
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\admin_dashboard_screen.dart:856: .snapshots(),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\admin_notification_bell.dart:38: final userDoc = await userRef.get();
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\admin_notification_bell.dart:68: messaging.onTokenRefresh.listen((newToken) async {
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\admin_notification_bell.dart:92: return StreamBuilder<
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\admin_notification_bell.dart:104: .snapshots(),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\analytics_dashboard_screen.dart:49: _refreshTimer = Timer.periodic(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\analytics_dashboard_screen.dart:142: .get(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\auth_service.dart:344: .get(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\firestore_face_repository.dart:63: .get();
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\firestore_face_repository.dart:76: final child = await _firestore.collection('children').doc(childId).get();
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\Guardian_Enrollment_list_screen.dart:16: body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\Guardian_Enrollment_list_screen.dart:19: .snapshots(),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_details_screen.dart:42: db.collection('children').doc(childId).get(),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_details_screen.dart:43: db.collection('parents').doc(parentId).get(),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_details_screen.dart:168: body: StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_details_screen.dart:172: .snapshots(),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_requests_screen.dart:484: body: StreamBuilder<
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_requests_screen.dart:486: stream: _service.watchHandoverRequests(),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_service.dart:21: watchHandoverRequests() {
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_service.dart:25: .snapshots();
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_service.dart:28: Stream<QuerySnapshot<Map<String, dynamic>>> watchChildren() {
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_service.dart:29: return _db.collection('children').snapshots();
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_service.dart:46: .get();
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_service.dart:59: .get();
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\handover_service.dart:187: final snapshot = await requestRef.get(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\main.dart:100: return StreamBuilder<User?>(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\new_handover_request_screen.dart:68: body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\new_handover_request_screen.dart:69: stream: _service.watchChildren(),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\parent_dashboard_screen.dart:55: await db.collection('users').doc(uid).get();
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\parent_dashboard_screen.dart:72: await db.collection('parents').doc(parentId).get();
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\parent_dashboard_screen.dart:82: .get();
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\parent_dashboard_screen.dart:335: .get();
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\parent_dashboard_screen.dart:419: .get();
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\parent_dashboard_screen.dart:895: return StreamBuilder<
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\parent_dashboard_screen.dart:903: .snapshots(),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\lib\parent_face_service.dart:19: final response = await http.get(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\phase6_final\phase6_evaluation.py:37: condition = (row.get("condition") or "").strip() or "not_recorded"
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\phase6_final\phase6_evaluation.py:41: duration = row.get("response_ms", "").strip()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\evaluate.py:110: .stream()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:75: raw = os.environ.get(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:112: uid = decoded.get("uid")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:115: snapshot = db.collection("users").document(uid).get()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:119: if user.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:121: if user.get("role") not in ("admin", "employee"):
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:138: .get()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:205: faces = face_model.get(image)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:220: data.get("model")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:223: dimension = data.get("dimension")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:237: .stream()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:251: ).stream():
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:253: parent_id = data.get("parentId")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:271: .stream()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:275: if child.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:280: child.get("fullName")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:281: or child.get("name")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:284: "age": child.get("age"),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:286: child.get("pickupAuthorized") is True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:289: child.get("isTestData") is True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:323: @app.get("/")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:330: @app.get("/health")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:348: if parent.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:350: if parent.get("biometricConsent") is not True:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:396: .get()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:401: if parent.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:403: if parent.get("biometricConsent") is not True:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:500: is_test_data=parent.get("isTestData") is True,
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:508: parent.get("fullName")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:509: or parent.get("name")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:510: or parent.get("displayName")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:535: parent_id = child.get("parentId")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:541: if child.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:543: if parent.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:545: if parent.get("biometricConsent") is not True:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:556: child.get("isTestData") is True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:557: and parent.get("isTestData") is True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:656: child_doc = child_ref.get(transaction=tx)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:657: verification_doc = verification_ref.get(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:660: previous_doc = handover_ref.get(transaction=tx)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:665: parent_id = child.get("parentId")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:671: parent_doc = parent_ref.get(transaction=tx)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:678: child.get("isTestData") is not True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:679: or parent.get("isTestData") is not True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:683: child.get("status") != "active"
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:684: or parent.get("status") != "active"
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:687: if child.get("pickupAuthorized") is not True:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:691: if parent.get("biometricConsent") is not True:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:706: verification.get("result") != "match"
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:707: or verification.get("parentId") != parent_id
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:708: or verification.get("verifiedBy") != staff["uid"]
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:709: or verification.get("isTestData") is not True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:714: verification_type = verification.get(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:718: if verification.get("childId") is not None:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:722: elif verification.get("childId") != request.child_id:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:727: verification.get("createdAt")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:785: .stream()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:800: .stream()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:803: row.get("status") == "pending_review" for row in actual_handovers
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:806: row.get("status") == "approved" for row in actual_handovers
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:809: row.get("status") == "rejected" for row in actual_handovers
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:816: .stream()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:819: row.get("result") == "match" for row in actual_verifications
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:822: row.get("result") == "no_match" for row in actual_verifications
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:825: safe_duration(row.get("durationMs")) for row in actual_verifications
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:833: (row.get("eventType") in SECURITY_EVENTS)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:837: .where("isTestData", "==", False).stream()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:956: @app.get("/analytics/summary")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:965: if row.get("eventType") in SECURITY_EVENTS
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:973: event_type = row.get("eventType")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:976: staff_uid = row.get("staffUid")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:980: row.get("createdAt")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:992: row.get("reason") or "Not specified"
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1015: "count": hourly.get(hour, 0),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1040: @app.get("/analytics/security-details")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1045: @app.get("/analytics/report")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1138: api_key = os.environ.get("GEMINI_API_KEY")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1170: model = os.environ.get(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1237: uid = decoded.get("uid")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1240: user_doc = db.collection("users").document(uid).get()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1242: if user.get("role") != "parent" or user.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1244: parent_id = user.get("parentId")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1247: parent_doc = db.collection("parents").document(parent_id).get()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1249: if parent.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1252: @app.get("/parent/face-status")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1254: consented = parent["parent"].get("biometricConsent") is True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1331: admins = db.collection("users").where("role", "==", "admin").stream()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1334: if admin.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1352: ).stream():
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1353: token = (device.to_dict() or {}).get("token")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1391: child_doc = db.collection("children").document(child_id).get()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1395: if child.get("parentId") != parent_id:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1397: if child.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1399: if parent["parent"].get("biometricConsent") is not True:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1450: active_doc = active_ref.get(transaction=tx)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1452: previous_id = active_data.get("requestId")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1456: previous_doc = handovers.document(previous_id).get(transaction=tx)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1457: legacy_doc = legacy_ref.get(transaction=tx)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1460: if previous.get("status") == "pending_review":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1465: if legacy.get("status") == "pending_review":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1469: "childName": child.get("fullName") or child.get("name") or child_id,
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1493: child.get("fullName") or child.get("name") or child_id,
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1520: snapshot = ref.get(transaction=tx)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main.py:1524: if data.get("status") != "pending_review":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:93: raw = os.environ.get(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:142: uid = decoded.get("uid")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:146: snapshot = db.collection("users").document(uid).get()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:152: if user.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:155: if user.get("role") not in ("admin", "employee"):
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:184: .get()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:273: faces = face_model.get(image)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:301: data.get("model")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:305: dimension = data.get("dimension")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:327: .stream()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:350: ).stream():
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:352: parent_id = data.get("parentId")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:377: .stream()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:382: if child.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:388: child.get("fullName")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:389: or child.get("name")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:392: "age": child.get("age"),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:394: child.get("pickupAuthorized") is True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:397: child.get("isTestData") is True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:438: @app.get("/")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:447: @app.get("/health")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:474: if parent.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:477: if parent.get("biometricConsent") is not True:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:538: .get()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:545: if parent.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:547: if parent.get("biometricConsent") is not True:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:657: is_test_data=parent.get("isTestData") is True,
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:666: parent.get("fullName")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:667: or parent.get("name")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:668: or parent.get("displayName")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:702: parent_id = child.get("parentId")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:711: if child.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:714: if parent.get("status") != "active":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:717: if parent.get("biometricConsent") is not True:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:731: child.get("isTestData") is True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:732: and parent.get("isTestData") is True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:859: child_doc = child_ref.get(transaction=tx)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:860: verification_doc = verification_ref.get(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:863: previous_doc = handover_ref.get(transaction=tx)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:871: parent_id = child.get("parentId")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:878: parent_doc = parent_ref.get(transaction=tx)
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:886: child.get("isTestData") is not True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:887: or parent.get("isTestData") is not True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:892: child.get("status") != "active"
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:893: or parent.get("status") != "active"
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:897: if child.get("pickupAuthorized") is not True:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:902: if parent.get("biometricConsent") is not True:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:920: verification.get("result") != "match"
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:921: or verification.get("parentId") != parent_id
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:922: or verification.get("verifiedBy") != staff["uid"]
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:923: or verification.get("isTestData") is not True
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:929: verification_type = verification.get(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:934: if verification.get("childId") is not None:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:938: elif verification.get("childId") != request.child_id:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:944: verification.get("createdAt")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:1020: .stream()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:1143: @app.get("/analytics/summary")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:1160: if row.get("eventType") in SECURITY_EVENTS
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:1170: event_type = row.get("eventType")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:1174: staff_uid = row.get("staffUid")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:1179: row.get("createdAt")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:1194: row.get("reason") or "Not specified"
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:1219: "count": hourly.get(hour, 0),
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:1253: @app.get("/analytics/security-details")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:1265: @app.get("/analytics/report")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:1393: api_key = os.environ.get("GEMINI_API_KEY")
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\main_phase7_backup.py:1430: model = os.environ.get(
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\phase6_evaluation.py:37: condition = (row.get("condition") or "").strip() or "not_recorded"
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\phase6_evaluation.py:41: duration = row.get("response_ms", "").strip()
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\phase6_import_firestore.py:22: for document in query.stream():
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\phase6_import_firestore.py:25: if data.get("verificationType") != "child_verification":
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\phase6_import_firestore.py:28: if data.get("result") not in ("match", "no_match"):
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\phase6_import_firestore.py:32: if data.get("score") is None:
+C:\Users\Admin\Smart-Nursery-Complete-smart-nursery-complete\face_backend\phase6_import_firestore.py:41: "response_ms": data.get("durationMs") or "",
